@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Compass — VaultOfCourse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <span class="brand-mark">🧭</span>
+    <span class="brand-name">VaultOfCourse</span>
+  </div>
+  <span class="brand-tagline">Career Compass</span>
+</header>
+
+<main class="wrap">
+
+  <!-- ROUTE STEPPER (signature element) -->
+  <div class="route" id="route">
+    <div class="route-line"></div>
+    <div class="route-stop active" data-step="0"><span class="stop-dot"></span><span class="stop-label">You</span></div>
+    <div class="route-stop" data-step="1"><span class="stop-dot"></span><span class="stop-label">Studies</span></div>
+    <div class="route-stop" data-step="2"><span class="stop-dot"></span><span class="stop-label">Direction</span></div>
+    <div class="route-stop" data-step="3"><span class="stop-dot"></span><span class="stop-label">Preferences</span></div>
+    <div class="route-stop" data-step="4"><span class="stop-dot"></span><span class="stop-label">Report</span></div>
+  </div>
+
+  <!-- FORM -->
+  <form id="career-form">
+
+    <section class="step active" data-step="0">
+      <p class="eyebrow">Stop 1 of 4</p>
+      <h1>Let's start with you</h1>
+      <p class="step-sub">Nothing formal — just the basics so we know who's asking.</p>
+
+      <label>Full name
+        <input type="text" name="name" required>
+      </label>
+      <div class="field-row">
+        <label>Email
+          <input type="email" name="email" required>
+        </label>
+        <label>WhatsApp / phone number
+          <input type="tel" name="phone" required>
+        </label>
+      </div>
+      <button type="button" class="next-btn">Continue →</button>
+    </section>
+
+    <section class="step" data-step="1">
+      <p class="eyebrow">Stop 2 of 4</p>
+      <h1>Where you are in your studies</h1>
+
+      <label>Current education level
+        <select name="current_education" required>
+          <option value="">Select one</option>
+          <option>High School</option>
+          <option>Undergraduate</option>
+          <option>Postgraduate</option>
+          <option>Recent Graduate</option>
+          <option>Working Professional</option>
+        </select>
+      </label>
+      <div class="field-row">
+        <label>Current degree / course
+          <input type="text" name="current_degree" placeholder="e.g. B.Tech CSE">
+        </label>
+        <label>Current year / semester
+          <input type="text" name="current_year" placeholder="e.g. Final year">
+        </label>
+      </div>
+      <label>College / university
+        <input type="text" name="college">
+      </label>
+      <label>Skills you already have <span class="hint">(comma-separated)</span>
+        <input type="text" name="skills" placeholder="e.g. Python, communication, basic design">
+      </label>
+      <label>Current experience <span class="hint">(internships, projects — or "none yet")</span>
+        <textarea name="experience" rows="2"></textarea>
+      </label>
+
+      <div class="btn-row">
+        <button type="button" class="back-btn">← Back</button>
+        <button type="button" class="next-btn">Continue →</button>
+      </div>
+    </section>
+
+    <section class="step" data-step="2">
+      <p class="eyebrow">Stop 3 of 4</p>
+      <h1>Where you want to go</h1>
+
+      <label>What are you interested in? <span class="hint">(comma-separated)</span>
+        <input type="text" name="interests" placeholder="e.g. AI, design, finance, teaching">
+      </label>
+      <label>Career goals <span class="hint">(what does success look like for you?)</span>
+        <textarea name="career_goals" rows="2"></textarea>
+      </label>
+      <label>Preferred career field
+        <input type="text" name="preferred_field" placeholder="e.g. Software Development, Data Science">
+      </label>
+      <div class="btn-row">
+        <button type="button" class="back-btn">← Back</button>
+        <button type="button" class="next-btn">Continue →</button>
+      </div>
+    </section>
+
+    <section class="step" data-step="3">
+      <p class="eyebrow">Stop 4 of 4</p>
+      <h1>A couple of preferences</h1>
+
+      <label>Preferred location for study/work
+        <input type="text" name="preferred_location" placeholder="e.g. Remote, Bangalore, open to relocate">
+      </label>
+      <label>Budget for higher education <span class="hint">(rough range is fine)</span>
+        <input type="text" name="budget" placeholder="e.g. Under ₹2L, flexible, need scholarship">
+      </label>
+
+      <label>How are you planning to pursue your next degree?
+        <select name="degree_mode">
+          <option value="">Select one</option>
+          <option>Online Degree</option>
+          <option>Offline/Regular Degree</option>
+          <option>Hybrid</option>
+          <option>Distance Learning</option>
+          <option>Not Sure Yet</option>
+        </select>
+      </label>
+
+      <label>Would you like help choosing the right degree, university, or specialization?
+        <select name="counseling_interest">
+          <option value="">Select one</option>
+          <option>Yes, I want counseling</option>
+          <option>Yes, I want more information</option>
+          <option>Maybe, I'm exploring options</option>
+          <option>No, I just want career guidance</option>
+        </select>
+      </label>
+
+      <label>Preferred specialization <span class="hint">(if you already have one in mind)</span>
+        <input type="text" name="preferred_specialization">
+      </label>
+
+      <div class="btn-row">
+        <button type="button" class="back-btn">← Back</button>
+        <button type="submit" class="next-btn submit-btn">Get my career report →</button>
+      </div>
+    </section>
+
+  </form>
+
+  <!-- LOADING -->
+  <section class="step" id="loading-step">
+    <div class="loader"></div>
+    <p class="loading-text">Mapping your career paths…</p>
+  </section>
+
+  <!-- REPORT -->
+  <section class="step" data-step="4" id="report-step">
+    <div id="report-content"></div>
+    <button type="button" class="back-btn" id="restart-btn">↺ Start over</button>
+  </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
